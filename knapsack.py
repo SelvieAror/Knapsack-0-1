@@ -191,6 +191,41 @@ def dnc(weight, value, capacity):
     return max_value, best_combination
 
 
+def greedy(weight, value, capacity):
+    n = len(weight)
+    indices = sorted(range(n), key=lambda i: value[i] / weight[i], reverse=True)
+
+    total_weight = 0
+    total_value = 0
+    combination = []
+
+    for i in indices:
+        if total_weight + weight[i] <= capacity:
+            total_weight += weight[i]
+            total_value += value[i]
+            combination.append(i)
+
+    combination.sort()
+    return total_value, combination
+
+
+def greedy_best_single(weight, value, capacity):
+    greedy_value, greedy_comb = greedy(weight, value, capacity)
+
+    best_single_value = 0
+    best_single_comb = []
+
+    for i in range(len(weight)):
+        if weight[i] <= capacity and value[i] > best_single_value:
+            best_single_value = value[i]
+            best_single_comb = [i]
+
+    if best_single_value > greedy_value:
+        return best_single_value, best_single_comb
+
+    return greedy_value, greedy_comb
+
+
 def dp_memory_check(n, capacity):
     rows = n + 1
     columns = capacity + 1
@@ -371,12 +406,18 @@ if __name__ == "__main__":
         "backtracking": ("Back tracking", backtracking),
         "3": ("Divide and conquer", dnc),
         "dnc": ("Divide and conquer", dnc),
+        "4": ("Greedy", greedy),
+        "greedy": ("Greedy", greedy),
+        "5": ("Greedy (best single)", greedy_best_single),
+        "greedy_best_single": ("Greedy (best single)", greedy_best_single),
     }
 
     print("\nAvailable algorithms:")
     print("  1 / brute - Brute force")
     print("  2 / backtracking - Back tracking")
     print("  3 / dnc - Divide and conquer")
+    print("  4 / greedy - Greedy")
+    print("  5 / greedy_best_single - Greedy (best single)")
 
     while True:
         choice = input("\nSelect algorithm to run: ").strip().lower()
