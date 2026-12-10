@@ -1,0 +1,6 @@
+,easy,medium,hard
+Brute force,30,none,none
+Back tracking,30,35,none
+Divide and conquer,30,50,none
+Dynamic programming (2D),30,500,none
+Dynamic programming (1D),30,500,200
