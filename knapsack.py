@@ -440,7 +440,6 @@ def parse_args():
         "--per-algo-level",
         type=str,
         default=None,
-        help="Comma-separated mapping like 'brute=easy,dp=medium,all=all' (or 'prompt' to choose per algorithm)",
     )
     parser.add_argument("--n", type=int, default=None)
     parser.add_argument("--seed", type=int, default=None)
@@ -623,8 +622,6 @@ def main():
     for algo_name, selected_algo in algos_to_run:
         chosen_level_opt = algo_level_map[algo_name]
         levels_to_run = resolve_levels(chosen_level_opt, args.n)
-
-        print("\n==============================")
         print(f"ALGORITHM: {algo_name} | LEVEL OPTION: {chosen_level_opt}")
 
         for level, sizes in levels_to_run.items():
